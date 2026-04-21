@@ -1,11 +1,1316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>web programchlal</title>
-    </head>
-    <body>
-        <h2>web programchlal technology</h2>
-    </body>
+    <title>Web Programchlal Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Mongolian&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --border: #1e1e2e;
+            --accent: #00f5a0;
+            --accent2: #00c4ff;
+            --text: #e8e8f0;
+            --muted: #6b6b80;
+            --danger: #ff4757;
+            --warning: #ffa502;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ===================== NAV ===================== */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10,10,15,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 2.5rem;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex; gap: 0; list-style: none;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 8px 18px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(0,245,160,0.05);
+        }
+
+        .nav-right { display: flex; gap: 1rem; align-items: center; }
+
+        .btn-admin {
+            padding: 6px 16px;
+            background: transparent;
+            border: 1px solid var(--accent2);
+            color: var(--accent2);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-admin:hover {
+            background: var(--accent2);
+            color: var(--bg);
+        }
+
+        /* ===================== HERO ===================== */
+        .hero {
+            min-height: 90vh;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 4rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: 
+                radial-gradient(ellipse 60% 50% at 80% 50%, rgba(0,245,160,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 20%, rgba(0,196,255,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-label {
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .hero-label::before {
+            content: '';
+            display: inline-block;
+            width: 40px; height: 1px;
+            background: var(--accent);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 0.92;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 480px;
+            font-size: 0.82rem;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn-primary {
+            padding: 12px 28px;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover { background: #00d48a; transform: translateY(-1px); }
+
+        .btn-outline {
+            padding: 12px 28px;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover { border-color: var(--muted); }
+
+        /* Grid bg */
+        .hero-grid {
+            position: absolute; right: 0; top: 0; bottom: 0;
+            width: 45%;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: linear-gradient(to left, rgba(0,0,0,0.3), transparent);
+        }
+
+        /* ===================== SECTIONS ===================== */
+        section { padding: 5rem 2.5rem; }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+        .section-label {
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            letter-spacing: 1px;
+        }
+
+        /* ===================== MENU DISPLAY ===================== */
+        #menu-section { border-top: 1px solid var(--border); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1px;
+            border: 1px solid var(--border);
+        }
+
+        .menu-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-card::before {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .menu-card:hover::before { transform: scaleX(1); }
+        .menu-card:hover { background: #161622; }
+
+        .menu-card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .menu-card-title {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+        }
+        .menu-card-url {
+            font-size: 0.65rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        /* ===================== NEWS / POSTS ===================== */
+        #news-section { border-top: 1px solid var(--border); }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1px;
+            border: 1px solid var(--border);
+        }
+
+        .news-card {
+            background: var(--surface);
+            padding: 2rem;
+            transition: background 0.2s;
+            position: relative;
+        }
+        .news-card:hover { background: #161622; }
+
+        .news-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid;
+            margin-bottom: 1rem;
+        }
+        .news-tag.news { border-color: var(--accent); color: var(--accent); }
+        .news-tag.project { border-color: var(--accent2); color: var(--accent2); }
+        .news-tag.tutorial { border-color: var(--warning); color: var(--warning); }
+
+        .news-card h3 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+        }
+        .news-card p {
+            font-size: 0.75rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+        .news-meta {
+            display: flex; align-items: center; gap: 1rem;
+            font-size: 0.65rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+        .news-meta span { display: flex; align-items: center; gap: 4px; }
+
+        /* ===================== FOOTER ===================== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 2.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.65rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        /* ===================== MODAL OVERLAY ===================== */
+        .overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 500;
+            backdrop-filter: blur(4px);
+        }
+        .overlay.active { display: flex; align-items: center; justify-content: center; }
+
+        /* ===================== LOGIN PANEL ===================== */
+        .login-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            width: 360px;
+            padding: 2.5rem;
+            position: relative;
+        }
+        .login-panel h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        .login-panel p { font-size: 0.72rem; color: var(--muted); margin-bottom: 2rem; }
+
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.82rem;
+            padding: 10px 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus { border-color: var(--accent); }
+        .form-group textarea { resize: vertical; min-height: 90px; }
+        .form-group select option { background: var(--surface); }
+
+        .login-error {
+            display: none;
+            font-size: 0.7rem;
+            color: var(--danger);
+            margin-bottom: 1rem;
+            padding: 8px 12px;
+            border: 1px solid var(--danger);
+            background: rgba(255,71,87,0.05);
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-full:hover { background: #00d48a; }
+
+        .close-btn {
+            position: absolute; top: 1rem; right: 1rem;
+            background: none; border: none;
+            color: var(--muted); font-size: 1.2rem;
+            cursor: pointer; line-height: 1;
+        }
+        .close-btn:hover { color: var(--text); }
+
+        /* ===================== ADMIN PANEL ===================== */
+        #admin-panel {
+            display: none;
+            position: fixed; inset: 0;
+            background: var(--bg);
+            z-index: 200;
+            overflow-y: auto;
+        }
+        #admin-panel.active { display: block; }
+
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem 0;
+            position: sticky; top: 0; height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+        .sidebar-logo span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: var(--accent);
+        }
+        .sidebar-logo small {
+            display: block;
+            font-size: 0.6rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .sidebar-section {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-top: 1rem;
+        }
+
+        .sidebar-nav { list-style: none; }
+        .sidebar-nav li a {
+            display: flex; align-items: center; gap: 10px;
+            padding: 9px 1.5rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            transition: all 0.15s;
+            border-left: 2px solid transparent;
+        }
+        .sidebar-nav li a:hover,
+        .sidebar-nav li a.active {
+            color: var(--text);
+            background: rgba(255,255,255,0.03);
+            border-left-color: var(--accent);
+        }
+        .sidebar-nav li a.active { color: var(--accent); }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 1rem 1.5rem 0;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-logout:hover { background: var(--danger); color: white; }
+
+        /* Admin Main */
+        .admin-main { padding: 2rem; }
+
+        .admin-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .admin-header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+        .admin-header p { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem;
+        }
+        .stat-card label {
+            display: block;
+            font-size: 0.6rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+        }
+        .stat-card .value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+        .stat-card .value.green { color: var(--accent); }
+        .stat-card .value.blue { color: var(--accent2); }
+        .stat-card .value.yellow { color: var(--warning); }
+
+        /* Admin Tab Panels */
+        .admin-tab { display: none; }
+        .admin-tab.active { display: block; }
+
+        /* Table */
+        .data-table-wrap {
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .table-toolbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 1.25rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+        .table-toolbar h3 {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .btn-add {
+            padding: 7px 18px;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-add:hover { background: #00d48a; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+        thead tr {
+            background: var(--surface);
+            border-bottom: 2px solid var(--border);
+        }
+        thead th {
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 0.62rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 400;
+        }
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+        tbody tr:hover { background: rgba(255,255,255,0.02); }
+        tbody tr:last-child { border-bottom: none; }
+        tbody td {
+            padding: 12px 14px;
+            vertical-align: middle;
+        }
+
+        .td-actions { display: flex; gap: 6px; }
+
+        .btn-sm {
+            padding: 4px 10px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: 1px solid;
+            background: transparent;
+            transition: all 0.15s;
+        }
+        .btn-sm.edit { border-color: var(--accent2); color: var(--accent2); }
+        .btn-sm.edit:hover { background: var(--accent2); color: var(--bg); }
+        .btn-sm.del { border-color: var(--danger); color: var(--danger); }
+        .btn-sm.del:hover { background: var(--danger); color: white; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid;
+        }
+        .badge.news { border-color: var(--accent); color: var(--accent); }
+        .badge.project { border-color: var(--accent2); color: var(--accent2); }
+        .badge.tutorial { border-color: var(--warning); color: var(--warning); }
+
+        /* Modal Form */
+        .modal-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            width: min(480px, 90vw);
+            padding: 2rem;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-panel h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .modal-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-cancel:hover { border-color: var(--muted); color: var(--text); }
+
+        .btn-save {
+            flex: 2;
+            padding: 10px;
+            background: var(--accent);
+            border: none;
+            color: var(--bg);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-save:hover { background: #00d48a; }
+
+        .empty-state {
+            padding: 3rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 12px 20px;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            z-index: 999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-layout { grid-template-columns: 1fr; }
+            .admin-sidebar { position: relative; height: auto; }
+            nav { padding: 0 1rem; }
+            .hero { padding: 3rem 1rem; }
+            section { padding: 3rem 1rem; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===================== MAIN SITE ===================== -->
+<div id="main-site">
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">WPT</div>
+        <ul class="nav-menu" id="site-nav">
+            <!-- populated by JS -->
+        </ul>
+        <div class="nav-right">
+            <button class="btn-admin" onclick="showLogin()">⚙ Админ</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-grid"></div>
+        <p class="hero-label">Монгол • Технологи • Хөгжүүлэлт</p>
+        <h1>
+            WEB<br>
+            <span>PROGRAMCHLAL</span><br>
+            TECHNOLOGY
+        </h1>
+        <p class="hero-desc">
+            Орчин үеийн вэб хөгжүүлэлт, технологийн мэдлэгийг дэлгэрүүлэх платформ. 
+            Монгол хөгжүүлэгчдэд зориулсан гарын авлага, мэдээ, төслүүд.
+        </p>
+        <div class="hero-actions">
+            <a href="#news-section" class="btn-primary">Мэдээ үзэх</a>
+            <button class="btn-outline" onclick="document.getElementById('menu-section').scrollIntoView({behavior:'smooth'})">Цэс үзэх</button>
+        </div>
+    </div>
+
+    <!-- MENU SECTION -->
+    <section id="menu-section">
+        <div class="section-header">
+            <div class="section-label">// navigation</div>
+            <h2 class="section-title">ЦЭС</h2>
+        </div>
+        <div class="menu-grid" id="menu-display">
+            <!-- populated by JS -->
+        </div>
+    </section>
+
+    <!-- NEWS SECTION -->
+    <section id="news-section">
+        <div class="section-header">
+            <div class="section-label">// latest content</div>
+            <h2 class="section-title">МЭДЭЭ & ТӨСЛҮҮД</h2>
+        </div>
+        <div class="news-grid" id="news-display">
+            <!-- populated by JS -->
+        </div>
+    </section>
+
+    <footer>
+        <span>© 2025 Web Programchlal Technology</span>
+        <span id="footer-menu-count" style="color:var(--muted)"></span>
+    </footer>
+</div>
+
+<!-- ===================== LOGIN OVERLAY ===================== -->
+<div class="overlay" id="login-overlay">
+    <div class="login-panel">
+        <button class="close-btn" onclick="closeLogin()">✕</button>
+        <h2>НЭВТРЭХ</h2>
+        <p>Админ эрхтэй нэвтрэх хэрэгтэй</p>
+        <div class="login-error" id="login-error">Нэвтрэх нэр эсвэл нууц үг буруу байна.</div>
+        <div class="form-group">
+            <label>Нэвтрэх нэр</label>
+            <input type="text" id="login-user" placeholder="admin" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label>Нууц үг</label>
+            <input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <button class="btn-full" onclick="doLogin()">НЭВТРЭХ</button>
+        <p style="font-size:0.65rem;color:var(--muted);margin-top:1rem;text-align:center">
+            Туршилтын бүртгэл: admin / admin123
+        </p>
+    </div>
+</div>
+
+<!-- ===================== MODAL FORM OVERLAY ===================== -->
+<div class="overlay" id="form-overlay">
+    <div class="modal-panel" id="form-panel">
+        <!-- filled by JS -->
+    </div>
+</div>
+
+<!-- ===================== ADMIN PANEL ===================== -->
+<div id="admin-panel">
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <span>WPT ADMIN</span>
+                <small>Удирдах самбар</small>
+            </div>
+
+            <div class="sidebar-section">Ерөнхий</div>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active" onclick="showTab('dashboard',this)">
+                    ▦ Дашбоард
+                </a></li>
+            </ul>
+
+            <div class="sidebar-section">Агуулга</div>
+            <ul class="sidebar-nav">
+                <li><a href="#" onclick="showTab('menu-tab',this)">
+                    ☰ Цэс удирдах
+                </a></li>
+                <li><a href="#" onclick="showTab('news-tab',this)">
+                    ✦ Мэдээ удирдах
+                </a></li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <button class="btn-logout" onclick="doLogout()">↩ Гарах</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- DASHBOARD -->
+            <div class="admin-tab active" id="dashboard">
+                <div class="admin-header">
+                    <div>
+                        <h1>ДАШБОАРД</h1>
+                        <p>Тавтай морилно уу, Админ</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <label>Нийт цэс</label>
+                        <div class="value green" id="stat-menu">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <label>Нийт мэдээ</label>
+                        <div class="value blue" id="stat-news">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <label>Төслүүд</label>
+                        <div class="value yellow" id="stat-projects">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <label>Нийт агуулга</label>
+                        <div class="value" id="stat-total">0</div>
+                    </div>
+                </div>
+
+                <div style="border:1px solid var(--border);padding:1.5rem;background:var(--surface)">
+                    <p style="font-size:0.65rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:1rem">// Хурдан үйлдэл</p>
+                    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                        <button class="btn-add" onclick="showTab('menu-tab', document.querySelector('.sidebar-nav li:nth-child(1) a'));openMenuForm()">+ Цэс нэмэх</button>
+                        <button class="btn-add" style="background:var(--accent2)" onclick="showTab('news-tab', document.querySelector('.sidebar-nav li:nth-child(2) a'));openNewsForm()">+ Мэдээ нэмэх</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENU TAB -->
+            <div class="admin-tab" id="menu-tab">
+                <div class="admin-header">
+                    <div>
+                        <h1>ЦЭС УДИРДАХ</h1>
+                        <p>Навигацийн цэсийг нэмэх, засах, устгах</p>
+                    </div>
+                    <button class="btn-add" onclick="openMenuForm()">+ Цэс нэмэх</button>
+                </div>
+
+                <div class="data-table-wrap">
+                    <div class="table-toolbar">
+                        <h3>ЦЭСИЙН ЖАГСААЛТ</h3>
+                        <span id="menu-count-label" style="font-size:0.65rem;color:var(--muted)">0 цэс</span>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Гарчиг</th>
+                                <th>URL / Холбоос</th>
+                                <th>Дүрс</th>
+                                <th>Дараалал</th>
+                                <th>Үйлдэл</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menu-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- NEWS TAB -->
+            <div class="admin-tab" id="news-tab">
+                <div class="admin-header">
+                    <div>
+                        <h1>МЭДЭЭ УДИРДАХ</h1>
+                        <p>Мэдээ, нийтлэл, төслүүдийг нэмэх, засах, устгах</p>
+                    </div>
+                    <button class="btn-add" onclick="openNewsForm()">+ Мэдээ нэмэх</button>
+                </div>
+
+                <div class="data-table-wrap">
+                    <div class="table-toolbar">
+                        <h3>МЭДЭЭНИЙ ЖАГСААЛТ</h3>
+                        <span id="news-count-label" style="font-size:0.65rem;color:var(--muted)">0 мэдээ</span>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Гарчиг</th>
+                                <th>Төрөл</th>
+                                <th>Тайлбар</th>
+                                <th>Огноо</th>
+                                <th>Үйлдэл</th>
+                            </tr>
+                        </thead>
+                        <tbody id="news-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== STATE =====================
+let state = {
+    menus: [
+        { id: 1, title: 'Нүүр', url: '#', icon: '⌂', order: 1 },
+        { id: 2, title: 'Мэдээ', url: '#news-section', icon: '✦', order: 2 },
+        { id: 3, title: 'Төслүүд', url: '#news-section', icon: '◈', order: 3 },
+        { id: 4, title: 'Холбоо барих', url: '#', icon: '✉', order: 4 },
+    ],
+    news: [
+        {
+            id: 1, title: 'Vue 3 болон Composition API',
+            type: 'tutorial', date: '2025-06-10',
+            desc: 'Vue 3-ийн Composition API-г хэрхэн ашиглах талаарх дэлгэрэнгүй гарын авлага.',
+            author: 'Б.Батболд'
+        },
+        {
+            id: 2, title: 'Next.js 15 шинэ боломжууд',
+            type: 'news', date: '2025-06-08',
+            desc: 'Next.js 15 хувилбарт орсон гол өөрчлөлт, шинэ функцүүдийн тоймлол.',
+            author: 'Д.Нарантуяа'
+        },
+        {
+            id: 3, title: 'Монгол хэлний OCR систем',
+            type: 'project', date: '2025-06-05',
+            desc: 'TensorFlow ашиглан хийгдсэн монгол бичиг таних ухаалаг систем.',
+            author: 'Г.Эрдэнэ'
+        },
+    ],
+    nextMenuId: 5,
+    nextNewsId: 4,
+    editingMenu: null,
+    editingNews: null
+};
+
+// ===================== RENDER =====================
+function renderSite() {
+    // Nav
+    const navEl = document.getElementById('site-nav');
+    navEl.innerHTML = state.menus
+        .sort((a,b) => a.order - b.order)
+        .map(m => `<li><a href="${m.url}">${m.title}</a></li>`)
+        .join('');
+
+    // Menu cards
+    const menuDisplay = document.getElementById('menu-display');
+    if (state.menus.length === 0) {
+        menuDisplay.innerHTML = '<div class="empty-state">Цэс байхгүй байна</div>';
+    } else {
+        menuDisplay.innerHTML = state.menus
+            .sort((a,b) => a.order - b.order)
+            .map(m => `
+                <div class="menu-card">
+                    <div class="menu-card-icon">${m.icon || '◉'}</div>
+                    <div class="menu-card-title">${m.title}</div>
+                    <div class="menu-card-url">${m.url}</div>
+                </div>
+            `).join('');
+    }
+
+    // News
+    const newsDisplay = document.getElementById('news-display');
+    if (state.news.length === 0) {
+        newsDisplay.innerHTML = '<div class="empty-state">Мэдээ байхгүй байна</div>';
+    } else {
+        newsDisplay.innerHTML = state.news.map(n => `
+            <div class="news-card">
+                <span class="news-tag ${n.type}">${typeLabel(n.type)}</span>
+                <h3>${n.title}</h3>
+                <p>${n.desc}</p>
+                <div class="news-meta">
+                    <span>✎ ${n.author || 'Нэргүй'}</span>
+                    <span>◷ ${n.date}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('footer-menu-count').textContent =
+        `${state.menus.length} цэс · ${state.news.length} мэдээ`;
+}
+
+function typeLabel(t) {
+    return { news: 'Мэдээ', project: 'Төсөл', tutorial: 'Гарын авлага' }[t] || t;
+}
+
+function renderAdmin() {
+    // Stats
+    const projects = state.news.filter(n => n.type === 'project').length;
+    document.getElementById('stat-menu').textContent = state.menus.length;
+    document.getElementById('stat-news').textContent = state.news.length;
+    document.getElementById('stat-projects').textContent = projects;
+    document.getElementById('stat-total').textContent = state.menus.length + state.news.length;
+
+    // Menu table
+    const menuTbody = document.getElementById('menu-tbody');
+    document.getElementById('menu-count-label').textContent = state.menus.length + ' цэс';
+    if (state.menus.length === 0) {
+        menuTbody.innerHTML = '<tr><td colspan="6" class="empty-state">Цэс байхгүй</td></tr>';
+    } else {
+        menuTbody.innerHTML = state.menus
+            .sort((a,b) => a.order - b.order)
+            .map((m, i) => `
+                <tr>
+                    <td style="color:var(--muted)">${i+1}</td>
+                    <td>${m.title}</td>
+                    <td style="color:var(--accent2);font-size:0.7rem">${m.url}</td>
+                    <td>${m.icon || '—'}</td>
+                    <td>${m.order}</td>
+                    <td>
+                        <div class="td-actions">
+                            <button class="btn-sm edit" onclick="openMenuForm(${m.id})">Засах</button>
+                            <button class="btn-sm del" onclick="deleteMenu(${m.id})">Устгах</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+    }
+
+    // News table
+    const newsTbody = document.getElementById('news-tbody');
+    document.getElementById('news-count-label').textContent = state.news.length + ' мэдээ';
+    if (state.news.length === 0) {
+        newsTbody.innerHTML = '<tr><td colspan="6" class="empty-state">Мэдээ байхгүй</td></tr>';
+    } else {
+        newsTbody.innerHTML = state.news.map((n, i) => `
+            <tr>
+                <td style="color:var(--muted)">${i+1}</td>
+                <td style="max-width:200px">${n.title}</td>
+                <td><span class="badge ${n.type}">${typeLabel(n.type)}</span></td>
+                <td style="max-width:200px;color:var(--muted);font-size:0.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n.desc}</td>
+                <td style="color:var(--muted)">${n.date}</td>
+                <td>
+                    <div class="td-actions">
+                        <button class="btn-sm edit" onclick="openNewsForm(${n.id})">Засах</button>
+                        <button class="btn-sm del" onclick="deleteNews(${n.id})">Устгах</button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+    }
+}
+
+function renderAll() {
+    renderSite();
+    renderAdmin();
+}
+
+// ===================== LOGIN =====================
+function showLogin() {
+    document.getElementById('login-overlay').classList.add('active');
+}
+function closeLogin() {
+    document.getElementById('login-overlay').classList.remove('active');
+    document.getElementById('login-error').style.display = 'none';
+}
+function doLogin() {
+    const u = document.getElementById('login-user').value.trim();
+    const p = document.getElementById('login-pass').value;
+    if (u === 'admin' && p === 'admin123') {
+        closeLogin();
+        document.getElementById('main-site').style.display = 'none';
+        document.getElementById('admin-panel').classList.add('active');
+        renderAdmin();
+    } else {
+        document.getElementById('login-error').style.display = 'block';
+    }
+}
+function doLogout() {
+    document.getElementById('admin-panel').classList.remove('active');
+    document.getElementById('main-site').style.display = 'block';
+    document.getElementById('login-user').value = '';
+    document.getElementById('login-pass').value = '';
+    renderSite();
+}
+
+// ===================== TABS =====================
+function showTab(id, el) {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.sidebar-nav li a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (el) el.classList.add('active');
+    renderAdmin();
+    return false;
+}
+
+// ===================== MENU CRUD =====================
+function openMenuForm(id) {
+    const isEdit = !!id;
+    const menu = isEdit ? state.menus.find(m => m.id === id) : null;
+    state.editingMenu = id || null;
+
+    const panel = document.getElementById('form-panel');
+    panel.innerHTML = `
+        <button class="close-btn" onclick="closeForm()">✕</button>
+        <h2>${isEdit ? 'ЦЭС ЗАСАХ' : 'ЦЭС НЭМЭХ'}</h2>
+        <div class="form-group">
+            <label>Гарчиг *</label>
+            <input type="text" id="f-menu-title" placeholder="жш: Мэдээ" value="${menu ? menu.title : ''}">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>URL / Холбоос *</label>
+                <input type="text" id="f-menu-url" placeholder="#news" value="${menu ? menu.url : '#'}">
+            </div>
+            <div class="form-group">
+                <label>Дүрс (emoji)</label>
+                <input type="text" id="f-menu-icon" placeholder="◈" value="${menu ? menu.icon : ''}">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Дараалал</label>
+            <input type="number" id="f-menu-order" value="${menu ? menu.order : state.menus.length + 1}" min="1">
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeForm()">Цуцлах</button>
+            <button class="btn-save" onclick="saveMenu()">ХАДГАЛАХ</button>
+        </div>
+    `;
+    document.getElementById('form-overlay').classList.add('active');
+}
+
+function saveMenu() {
+    const title = document.getElementById('f-menu-title').value.trim();
+    const url   = document.getElementById('f-menu-url').value.trim();
+    const icon  = document.getElementById('f-menu-icon').value.trim();
+    const order = parseInt(document.getElementById('f-menu-order').value) || 1;
+
+    if (!title || !url) { toast('Гарчиг болон URL заавал оруулна уу!', true); return; }
+
+    if (state.editingMenu) {
+        const idx = state.menus.findIndex(m => m.id === state.editingMenu);
+        state.menus[idx] = { ...state.menus[idx], title, url, icon, order };
+        toast('Цэс амжилттай засагдлаа ✓');
+    } else {
+        state.menus.push({ id: state.nextMenuId++, title, url, icon, order });
+        toast('Цэс амжилттай нэмэгдлээ ✓');
+    }
+    closeForm();
+    renderAll();
+}
+
+function deleteMenu(id) {
+    if (!confirm('Энэ цэсийг устгах уу?')) return;
+    state.menus = state.menus.filter(m => m.id !== id);
+    toast('Цэс устгагдлаа');
+    renderAll();
+}
+
+// ===================== NEWS CRUD =====================
+function openNewsForm(id) {
+    const isEdit = !!id;
+    const item = isEdit ? state.news.find(n => n.id === id) : null;
+    state.editingNews = id || null;
+
+    const today = new Date().toISOString().split('T')[0];
+    const panel = document.getElementById('form-panel');
+    panel.innerHTML = `
+        <button class="close-btn" onclick="closeForm()">✕</button>
+        <h2>${isEdit ? 'МЭДЭЭ ЗАСАХ' : 'МЭДЭЭ НЭМЭХ'}</h2>
+        <div class="form-group">
+            <label>Гарчиг *</label>
+            <input type="text" id="f-news-title" placeholder="Мэдээний гарчиг..." value="${item ? item.title : ''}">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Төрөл *</label>
+                <select id="f-news-type">
+                    <option value="news" ${item?.type==='news'?'selected':''}>Мэдээ</option>
+                    <option value="project" ${item?.type==='project'?'selected':''}>Төсөл</option>
+                    <option value="tutorial" ${item?.type==='tutorial'?'selected':''}>Гарын авлага</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Огноо *</label>
+                <input type="date" id="f-news-date" value="${item ? item.date : today}">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Зохиогч</label>
+            <input type="text" id="f-news-author" placeholder="Таны нэр" value="${item ? item.author : ''}">
+        </div>
+        <div class="form-group">
+            <label>Тайлбар *</label>
+            <textarea id="f-news-desc" placeholder="Мэдээний агуулга...">${item ? item.desc : ''}</textarea>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeForm()">Цуцлах</button>
+            <button class="btn-save" onclick="saveNews()">ХАДГАЛАХ</button>
+        </div>
+    `;
+    document.getElementById('form-overlay').classList.add('active');
+}
+
+function saveNews() {
+    const title  = document.getElementById('f-news-title').value.trim();
+    const type   = document.getElementById('f-news-type').value;
+    const date   = document.getElementById('f-news-date').value;
+    const author = document.getElementById('f-news-author').value.trim();
+    const desc   = document.getElementById('f-news-desc').value.trim();
+
+    if (!title || !desc || !date) { toast('Заавал талбаруудыг бөглөнө үү!', true); return; }
+
+    if (state.editingNews) {
+        const idx = state.news.findIndex(n => n.id === state.editingNews);
+        state.news[idx] = { ...state.news[idx], title, type, date, author, desc };
+        toast('Мэдээ амжилттай засагдлаа ✓');
+    } else {
+        state.news.push({ id: state.nextNewsId++, title, type, date, author, desc });
+        toast('Мэдээ амжилттай нэмэгдлээ ✓');
+    }
+    closeForm();
+    renderAll();
+}
+
+function deleteNews(id) {
+    if (!confirm('Энэ мэдээг устгах уу?')) return;
+    state.news = state.news.filter(n => n.id !== id);
+    toast('Мэдээ устгагдлаа');
+    renderAll();
+}
+
+// ===================== UTILS =====================
+function closeForm() {
+    document.getElementById('form-overlay').classList.remove('active');
+    state.editingMenu = null;
+    state.editingNews = null;
+}
+
+function toast(msg, isErr) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.borderColor = isErr ? 'var(--danger)' : 'var(--accent)';
+    el.style.color = isErr ? 'var(--danger)' : 'var(--accent)';
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// Close overlays on backdrop click
+document.getElementById('login-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeLogin();
+});
+document.getElementById('form-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeForm();
+});
+
+// ===================== INIT =====================
+renderAll();
+</script>
+</body>
 </html>
